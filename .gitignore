@@ -1,0 +1,13 @@
+# Reference videos / recordings
+*.mp4
+*.webm
+*.mov
+
+# Python / OS
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store
+
+# Local editor settings
+.claude/settings.local.json

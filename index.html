@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASCII Portrait</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- The stage: the only thing visible in presentation mode -->
+  <main id="stage">
+    <canvas id="ascii"></canvas>
+  </main>
+
+  <!-- Drag & drop overlay -->
+  <div id="drop" aria-hidden="true">Drop a photograph</div>
+
+  <!-- Transient hint (fades out by itself) -->
+  <div id="toast" role="status"></div>
+
+  <!-- Settings panel (H to hide / show) -->
+  <aside id="panel" aria-label="Settings">
+    <header>
+      <span class="title">ASCII Portrait</span>
+      <button id="hide" class="ghost" title="Hide controls (H)">✕</button>
+    </header>
+
+    <section>
+      <label class="file">
+        <input id="file" type="file" accept="image/*">
+        <span>Upload photograph</span>
+      </label>
+    </section>
+
+    <section class="sliders">
+      <!-- Each slider: data-key binds to settings[key], data-fmt is the unit shown -->
+      <div class="row"><label for="s-fontSize">Character size</label><output></output>
+        <input id="s-fontSize" data-key="fontSize" data-fmt="px" type="range" min="5" max="28" step="1"></div>
+      <div class="row"><label for="s-density">Character density</label><output></output>
+        <input id="s-density" data-key="density" data-fmt="×" type="range" min="0.6" max="1.6" step="0.05"></div>
+      <div class="row"><label for="s-brightness">Brightness</label><output></output>
+        <input id="s-brightness" data-key="brightness" data-fmt="" type="range" min="-0.5" max="0.5" step="0.01"></div>
+      <div class="row"><label for="s-contrast">Contrast</label><output></output>
+        <input id="s-contrast" data-key="contrast" data-fmt="×" type="range" min="0.4" max="2.5" step="0.05"></div>
+      <div class="row"><label for="s-detail">Detail sharpening</label><output></output>
+        <input id="s-detail" data-key="detail" data-fmt="" type="range" min="0" max="2" step="0.05"></div>
+      <div class="row"><label for="s-speed">Animation speed</label><output></output>
+        <input id="s-speed" data-key="speed" data-fmt="×" type="range" min="0" max="3" step="0.05"></div>
+      <div class="row"><label for="s-variation">Character variation</label><output></output>
+        <input id="s-variation" data-key="variation" data-fmt="" type="range" min="0" max="1" step="0.01"></div>
+      <div class="row"><label for="s-revealDuration">Reveal duration</label><output></output>
+        <input id="s-revealDuration" data-key="revealDuration" data-fmt="s" type="range" min="2" max="20" step="0.5"></div>
+      <div class="row"><label for="s-glow">Glow</label><output></output>
+        <input id="s-glow" data-key="glow" data-fmt="" type="range" min="0" max="1" step="0.01"></div>
+      <div class="row"><label for="s-zoom">Zoom</label><output></output>
+        <input id="s-zoom" data-key="zoom" data-fmt="×" type="range" min="0.5" max="3" step="0.01"></div>
+    </section>
+
+    <section class="seg" id="frame-mode">
+      <span class="lbl">Frame</span>
+      <button data-frame="fit">Window</button>
+      <button data-frame="landscape">16:9</button>
+      <button data-frame="vertical">9:16</button>
+    </section>
+
+    <section class="buttons">
+      <button id="replay" title="R">Replay</button>
+      <button id="pause" title="Space">Pause</button>
+      <button id="fullscreen" title="F">Full screen</button>
+      <button id="reset">Reset settings</button>
+    </section>
+
+    <section class="record">
+      <div class="row inline">
+        <label for="rec-length">Record length</label>
+        <select id="rec-length">
+          <option value="10">10 s</option>
+          <option value="15" selected>15 s</option>
+          <option value="20">20 s</option>
+          <option value="30">30 s</option>
+        </select>
+      </div>
+      <button id="record" class="accent">● Record video</button>
+      <small id="rec-info"></small>
+    </section>
+
+    <footer>
+      <kbd>Space</kbd> pause · <kbd>R</kbd> replay · <kbd>F</kbd> full screen · <kbd>H</kbd> hide
+      <br>Drag to pan when zoomed · scroll wheel zooms
+    </footer>
+  </aside>
+
+  <!-- Built-in demo portrait (data URL, so it works from file://) -->
+  <script src="assets/default-portrait.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
